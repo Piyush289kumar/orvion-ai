@@ -1,0 +1,39 @@
+src/main/java/com/orvionai/engine/
+│
+├── config/
+│   ├── SecurityConfig.java
+│   └── ApplicationConfig.java
+│
+├── auth/
+│   ├── controller/
+│   │   └── AuthController.java
+│   ├── service/
+│   │   └── AuthService.java
+│   ├── dto/
+│   │   ├── RegisterRequest.java
+│   │   ├── LoginRequest.java
+│   │   ├── RefreshRequest.java
+│   │   ├── AuthResponse.java
+│   │   └── ApiResponse.java
+│   └── exception/
+│       └── AuthException.java
+│
+├── security/
+│   ├── JwtService.java
+│   ├── JwtAuthenticationFilter.java
+│   └── CustomUserDetailsService.java
+│
+├── user/
+│   ├── entity/
+│   │   ├── User.java
+│   │   └── Role.java
+│   └── repository/
+│       └── UserRepository.java
+│
+├── token/
+│   ├── entity/
+│   │   └── RefreshToken.java
+│   └── repository/
+│       └── RefreshTokenRepository.java
+│
+└── EngineApplication.java
