@@ -1,5 +1,12 @@
 package com.orvionai.engine.auth.dto;
 
-public class LoginRequest {
+import jakarta.validation.constraints.*;
 
+public record LoginRequest(
+
+		@NotBlank @Email String email,
+
+		@NotBlank String password
+
+) {
 }

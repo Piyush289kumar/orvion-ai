@@ -1,5 +1,7 @@
 package com.orvionai.engine.auth.dto;
 
-public class AuthResponse {
+import java.time.Instant;
 
+public record AuthResponse(String accessToken, String refreshToken, String tokenType, Instant accessTokenExpiresAt,
+		Instant refreshTokenExpiresAt) {
 }

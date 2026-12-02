@@ -1,5 +1,6 @@
 package com.orvionai.engine.auth.dto;
 
-public class RefreshRequest {
+import jakarta.validation.constraints.NotBlank;
 
+public record RefreshRequest(@NotBlank String refreshToken) {
 }
