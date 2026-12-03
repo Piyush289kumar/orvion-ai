@@ -1,24 +1,30 @@
 package com.orvionai.engine.auth.controller;
 
-import com.orvionai.engine.auth.dto.*;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.Authentication;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import com.orvionai.engine.auth.dto.AuthResponse;
+import com.orvionai.engine.auth.dto.LoginRequest;
+import com.orvionai.engine.auth.dto.RefreshRequest;
+import com.orvionai.engine.auth.dto.RegisterRequest;
 import com.orvionai.engine.auth.service.AuthService;
 import com.orvionai.engine.dto.ApiResponse;
 
 import jakarta.validation.Valid;
-
 import lombok.RequiredArgsConstructor;
-
-import org.springframework.http.HttpStatus;
-import org.springframework.http.ResponseEntity;
-import org.springframework.security.core.Authentication;
-import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/api/v1/auth")
 @RequiredArgsConstructor
 public class AuthController {
 
-	private final AuthService authService = new AuthService();
+	private final AuthService authService;
 
 	@PostMapping("/register")
 	public ResponseEntity<ApiResponse<AuthResponse>> register(@Valid @RequestBody RegisterRequest request) {
